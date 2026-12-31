@@ -1,0 +1,17 @@
+# 編譯產物
+*.o
+*.exe
+a.out
+build/
+
+# Python
+__pycache__/
+.venv/
+
+# 機密資料（絕對不能上傳！）
+.env
+*.key
+
+# 系統／編輯器檔案
+.DS_Store
+.vscode/
