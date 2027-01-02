@@ -41,7 +41,6 @@ struct map *create_map(int rows, int cols) {
     for (int i = 0; i < rows; i++) {
         m->data[i] = NULL;
     }
-
     for (int i = 0; i < rows; i++) {
         m->data[i] = malloc(cols * sizeof(char));
         if (!m->data[i]) {
@@ -49,14 +48,11 @@ struct map *create_map(int rows, int cols) {
             return NULL;
         }
     }
-
-    
     for (int j = 0; j < cols; j++) {
         m->data[0][j] = CELL_WALL;
         m->data[m->rows - 1][j] = CELL_WALL;
     }
     
-
     for (int i = 1; i < rows - 1; i++) {
         m->data[i][0] = CELL_WALL;
         m->data[i][cols - 1] = CELL_WALL;
@@ -71,29 +67,11 @@ struct map *create_map(int rows, int cols) {
     return m;
 }
 
-enum decision_code decision(struct map *m,int x,int y) {
-    if (!m || !m->is_ready|| !m->data) {
-        return DECISION_INVALID; 
-    }
-    if (x < 0 || x >= m->rows || y < 0 || y >= m->cols) {
-        return DECISION_INVALID; 
-    }
-   
 
-    switch (m->data[x][y]) {
-        case CELL_WALL:
-            return DECISION_BLOCKED;
-        case CELL_ITEM:
-            return DECISION_PICKUP;
-        case CELL_EMPTY:
-            return DECISION_MOVE;
-        default:
-            return DECISION_INVALID;
-    } 
-}
+
 void print_map(struct map *m) {
     if (!m || !m->is_ready || !m->data) {
-        printf("Map is not ready or invalid.\n");
+        printf("invalid.\n");
         return;
     }
 
